@@ -1,5 +1,63 @@
 # Release snapshot validation
 
+## v1.5.4 for exact ETS2 1.62.4.2
+
+**STRUCTURALLY VALIDATED / NO PHYSICAL GAMEPLAY TEST PERFORMED ON THIS EXACT BUILD**
+
+The Windows x64 executable is 53,753,744 bytes, FileVersion
+`1.62.4.2 (25ba9cb527fffd96806fd379832665da20ff796c)`, ProductVersion
+`1.62.4.2`. Required SHA256 is
+`A94F930A4321EC4F1E984E4550B72667AF50E8AE0A0CB9057C22DFA69755C485`.
+Runtime `1.5.4-ets2-1.62.4.2` accepts this exact hash. All earlier target
+descriptors and release qualifications are retained.
+
+The current-trailer generator family is `0x7BBEB0–0x7BCC13`. The builder
+appends to the output vector and stores its count at vector +0x10. The
+generator reads that stored count into `[RSP+70h]`. Its original clamp
+selects four, the candidate count, or ten, and stores the result in
+`[RSP+78h]`. The attempt loop consumes that budget at `0x7BC9D7`.
+CAP4 changes the whole aligned JAE at `0x7BC118` from `73 0B` to
+`90 90` using the existing `quiesced_copy2` backend. It selects the
+engine's existing four-attempt arm. The 70-byte clamp signature is unique.
+
+The normal sweep family is `0x4A5DC0–0x4A6250`. The owned nine-byte
+span at `0x4A61A7` is `48 3B C7 74 18 0F 1F 40 00`. The maintained
+`v161_empty_rcx_rbp` strategy has RAX=begin, RCX=count, RBX=cursor,
+RDI=end, RBP=economy, and unsigned minute at `[RBP+19Ch]`. The original
+empty condition precedes any minute read. Body `0x4A61B0`, backedge
+`0x4A61C2`, and empty continuation `0x4A61C4` retain the expected
+stack, register, and dead-flags contract. The call rel32 is `0x00313E55`
+to expiry `0x7BA010`, which calls refill and the generator. Bulk/sleep
+calls expiry over its original full range at `0x4A7366`. Direct activation
+calls refill/generator at `0x5BF64D` and `0x5BF658` outside the normal
+Spread gate.
+
+CAP4 remains four attempts and normal Spread uses the same balanced 1440
+game-minute partition. The shared guard retains suspensions after
+OpenThread error 87, leaves that TID unseen, and requires a later clean
+snapshot within four passes. Reused TIDs are checked normally. All other
+failures remain fail-closed. External Debug 2 startup evidence applies to
+exact ETS2 1.61.1.9.
+
+The port passed 42 bounded read-only semantic checks, 540 checks across nine
+private native suites, 23 offline production-host checks, and 482 checks
+across ten public suites. Coverage includes eleven-descriptor isolation,
+15 quiescence recovery cases, CAP4 budget execution, Spread1440 partition
+coverage for low/equal/high counts, unsigned minute wrap, bounds fallback,
+GPR/stack/FP preservation, faults/unwind, rollback, and containment.
+The new public, private, and previous v1.5.3 bridge code and unwind sections
+are byte-identical. The public DLL exports only `scs_telemetry_init` and
+`scs_telemetry_shutdown`; it imports only bcrypt and KERNEL32.
+The package contains the DLL, active INI, target README, MIT LICENSE, and
+disabled INI example. Production observers, debug hooks, and collectors are
+absent.
+
+The shared copy2 suite passed 37 checks on its first run, including 1,000
+consecutive install/restore cycles and no handle or page-protection leak.
+That stress run is included in the private total and was performed once.
+The public suite retains the same copy2 fixture without duplicating its
+stress campaign.
+
 ## v1.5.3 for exact ETS2 1.62.3.3
 
 **STRUCTURALLY VALIDATED / NO PHYSICAL GAMEPLAY TEST PERFORMED ON THIS EXACT BUILD**

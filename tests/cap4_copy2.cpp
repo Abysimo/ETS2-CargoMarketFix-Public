@@ -142,11 +142,12 @@ int main(){std::setvbuf(stdout,nullptr,_IONBF,0);try{
     cap4::Site invalid(f.target(),f.range(),0x0b73,static_cast<Strategy>(99));
     check(!invalid.prepare(),"unknown_strategy_refused");
     for(const auto* d:{&fix_builds::ets157,&fix_builds::ets158,&fix_builds::ets159})check(d->cap4_write_strategy==Strategy::aligned_atomic16,"supported_descriptor_remains_atomic16");
-    check(fix_builds::supported.size()==10&&fix_builds::ets160.cap4_write_strategy==Strategy::quiesced_copy2&&
+    check(fix_builds::supported.size()==11&&fix_builds::ets160.cap4_write_strategy==Strategy::quiesced_copy2&&
         fix_builds::ets161.cap4_write_strategy==Strategy::quiesced_copy2&&fix_builds::ets1611.cap4_write_strategy==Strategy::quiesced_copy2&&
         fix_builds::ets1619.cap4_write_strategy==Strategy::quiesced_copy2&&fix_builds::ets162.cap4_write_strategy==Strategy::quiesced_copy2&&
         fix_builds::ets1622.cap4_write_strategy==Strategy::quiesced_copy2&&
-        fix_builds::ets1623.cap4_write_strategy==Strategy::quiesced_copy2,"ten_exact_builds_160_1623_copy2");
+        fix_builds::ets1623.cap4_write_strategy==Strategy::quiesced_copy2&&
+        fix_builds::ets1624.cap4_write_strategy==Strategy::quiesced_copy2,"eleven_exact_builds_160_1624_copy2");
     DWORD handles_before=0,handles_after=0;need(GetProcessHandleCount(GetCurrentProcess(),&handles_before)!=0,"handles before");
     for(unsigned i=0;i<1000;++i){cap4::Site s(f.target(),f.range(),0x0b73,Strategy::quiesced_copy2);Controller c;
         need(f.original()&&!s.quiesced(),"cycle start");

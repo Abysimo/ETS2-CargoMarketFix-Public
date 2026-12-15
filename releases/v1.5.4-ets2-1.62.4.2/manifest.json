@@ -1,0 +1,17 @@
+{
+  "target": "1.62.4.2",
+  "tag": "v1.5.4-ets2-1.62.4.2",
+  "executable_sha256": "A94F930A4321EC4F1E984E4550B72667AF50E8AE0A0CB9057C22DFA69755C485",
+  "url": "https://github.com/Abysimo/ETS2-CargoMarketFix-Public/releases/tag/v1.5.4-ets2-1.62.4.2",
+  "dll_version": "1.5.4-ets2-1.62.4.2",
+  "dll_bytes": 325632,
+  "dll_sha256": "66C0CEBF25DDD959750ECC8620C552FA2DD5281B95C592E663F4F894431926F1",
+  "zip_name": "ETS2-CargoMarketFix-v1.5.4-ETS2-1.62.4.2.zip",
+  "zip_bytes": 163568,
+  "zip_sha256": "7B8757766231B108BD85A5803342EA55D2D27D82473BC751CE981F639ACFDA69",
+  "exports": [
+    "scs_telemetry_init",
+    "scs_telemetry_shutdown"
+  ],
+  "qualification": "STRUCTURALLY VALIDATED / NO PHYSICAL GAMEPLAY TEST PERFORMED ON THIS EXACT BUILD. The exact executable passed read-only semantic checks, and the plugin passed native and offline checks. The transient-thread recovery has external startup evidence on ETS2 1.61.1.9 via Debug 2. That evidence applies to the older target."
+}

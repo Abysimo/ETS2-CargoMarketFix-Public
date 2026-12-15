@@ -155,6 +155,18 @@ inline constexpr Descriptor ets1623{
     cap4_162_signature.data(),cap4_162_signature.size(),0x0b73,
     Cap4WriteStrategy::quiesced_copy2,SpreadBridgeStrategy::v161_empty_rcx_rbp,
     {spread_1623_signature.data(),spread_1623_signature.size(),24,40}};
+inline constexpr auto spread_1624_signature=[] {
+    auto s=spread_1623_signature;
+    s[40]=0x55; s[41]=0x3e;
+    return s;
+}();
+inline constexpr Descriptor ets1624{
+    "1.62.4.2", "A94F930A4321EC4F1E984E4550B72667AF50E8AE0A0CB9057C22DFA69755C485",
+    0x007BC118,0x007BBEB0,0x007BCC13,
+    0x004A61A7,0x004A5DC0,0x004A6250,0x00313E55,0x004A7366,0x007BA048,
+    cap4_162_signature.data(),cap4_162_signature.size(),0x0b73,
+    Cap4WriteStrategy::quiesced_copy2,SpreadBridgeStrategy::v161_empty_rcx_rbp,
+    {spread_1624_signature.data(),spread_1624_signature.size(),24,40}};
 // Release profiles restrict BOTH hash recognition and descriptor ownership.
 // The unscoped table remains available to private builds and maintenance tests.
 #if defined(CMF_RELEASE_TARGET)
@@ -178,11 +190,13 @@ inline constexpr std::array supported{&ets162};
 inline constexpr std::array supported{&ets1622};
 #elif CMF_RELEASE_TARGET == 166
 inline constexpr std::array supported{&ets1623};
+#elif CMF_RELEASE_TARGET == 167
+inline constexpr std::array supported{&ets1624};
 #else
 #error Unsupported CMF_RELEASE_TARGET
 #endif
 #else
-inline constexpr std::array supported{&ets157,&ets158,&ets159,&ets160,&ets161,&ets1611,&ets1619,&ets162,&ets1622,&ets1623};
+inline constexpr std::array supported{&ets157,&ets158,&ets159,&ets160,&ets161,&ets1611,&ets1619,&ets162,&ets1622,&ets1623,&ets1624};
 #endif
 inline const Descriptor* identify(std::string_view hash) noexcept {
     for(const auto* d:supported)if(hash==d->sha256)return d;
